@@ -1,0 +1,248 @@
+/* src/components/Appointments/AppointmentsTable.module.css */
+
+/* ── Wrapper ─────────────────────────────────────────────────────────────── */
+.wrapper {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  table-layout: fixed;
+}
+
+/* ── Head ────────────────────────────────────────────────────────────────── */
+.headRow {
+  background: var(--color-primary);
+}
+
+.th {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.65);
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  user-select: none;
+}
+
+.thSortable {
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.thSortable:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.07);
+}
+
+.thActive { color: #fff; }
+
+.thInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sortIconNeutral {
+  opacity: 0.3;
+  transition: opacity var(--transition-fast);
+}
+.thSortable:hover .sortIconNeutral { opacity: 0.7; }
+
+.sortIconActive { color: var(--color-accent); }
+
+/* ── Body rows ───────────────────────────────────────────────────────────── */
+.row {
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast);
+  animation: rowIn 0.3s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.row:last-child { border-bottom: none; }
+.row:hover { background: var(--color-hover); }
+
+/* ── Cells ───────────────────────────────────────────────────────────────── */
+.cell,
+.cellId,
+.cellStatus,
+.cellActions {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+}
+
+.cellId      { text-align: left; }
+.cellStatus  { text-align: center; }
+.cellActions { text-align: right; }
+
+/* ID badge */
+.idBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  background: var(--color-hover);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Stacked two-line cells */
+.stackedCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.primary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.secondary {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muted {
+  font-size: 0.85rem;
+  color: var(--color-text-disabled);
+  font-style: italic;
+}
+
+/* Slot */
+.slotDate {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slotTime {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* ── Status badge ────────────────────────────────────────────────────────── */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.statusUpcoming {
+  background: var(--color-accent-light);
+  color: var(--color-accent-dark);
+}
+
+.statusPast {
+  background: var(--color-hover);
+  color: var(--color-text-tertiary);
+}
+
+/* ── Cancel button ───────────────────────────────────────────────────────── */
+.cancelBtn {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-error);
+  background: var(--color-error-light);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.cancelBtn:hover {
+  background: var(--color-error);
+  color: #fff;
+  border-color: var(--color-error);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(220,38,38,0.28);
+}
+
+.cancelBtn:active { transform: translateY(0); box-shadow: none; }
+
+/* ── Empty cell ──────────────────────────────────────────────────────────── */
+.emptyCell {
+  padding: 3.5rem 1rem;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 0.95rem;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.tableFooter {
+  padding: 0.65rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  text-align: right;
+}
+
+/* ── Confirm modal detail ────────────────────────────────────────────────── */
+.detailList {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0;
+}
+
+.detailLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  align-self: baseline;
+}
+
+.detailValue {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-align: right;
+  word-break: break-word;
+}

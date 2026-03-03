@@ -1,0 +1,476 @@
+/* src/components/Appointments/BookAppointmentForm.module.css */
+
+/* ── Form shell ──────────────────────────────────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 680px;
+}
+
+/* ── API error banner ────────────────────────────────────────────────────── */
+.apiBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--color-error-light);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  animation: bannerIn 0.2s ease;
+  color: var(--color-error);
+}
+
+@keyframes bannerIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.apiBanner svg { flex-shrink: 0; margin-top: 1px; }
+.apiBanner p { flex: 1; font-size: 0.875rem; font-weight: 500; line-height: 1.5; }
+
+.apiBannerClose {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-error);
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+.apiBannerClose:hover { opacity: 1; }
+
+/* ── Numbered section ────────────────────────────────────────────────────── */
+.section {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section:last-of-type { border-bottom: none; }
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.stepBadge {
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* ── Field group ─────────────────────────────────────────────────────────── */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.01em;
+}
+
+.required {
+  color: var(--color-error);
+  margin-left: 2px;
+}
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  appearance: none;
+}
+
+.input::placeholder { color: var(--color-text-disabled); }
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.12);
+}
+
+.inputError {
+  border-color: var(--color-error) !important;
+  box-shadow: none !important;
+}
+.inputError:focus {
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.1) !important;
+}
+
+.inputValid { border-color: var(--color-success); }
+
+/* Date input calendar icon color */
+.input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+/* ── Select wrapper ──────────────────────────────────────────────────────── */
+.selectWrapper {
+  position: relative;
+}
+
+.selectWrapper .input {
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.selectArrow {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: var(--color-text-tertiary);
+  pointer-events: none;
+}
+
+/* Loading select placeholder */
+.loadingSelect {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  color: var(--color-text-tertiary);
+  font-size: 0.9rem;
+}
+
+/* ── Field error ─────────────────────────────────────────────────────────── */
+.fieldError {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-error);
+  animation: errIn 0.15s ease;
+}
+
+@keyframes errIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Doctor info card ────────────────────────────────────────────────────── */
+.doctorCard {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  background: var(--color-accent-light);
+  border: 1px solid rgba(0, 168, 150, 0.2);
+  border-radius: var(--radius-md);
+  animation: errIn 0.2s ease;
+}
+
+.doctorAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.03em;
+}
+
+.doctorInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.doctorCardName {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.doctorCardSpec {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.doctorCardHours {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+  margin-top: 0.1rem;
+}
+
+/* ── Slot grid ───────────────────────────────────────────────────────────── */
+.slotLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.slotLegend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+
+.slotLegend span + span { margin-left: 0.3rem; }
+
+.legendDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+
+.legendAvailable { background: var(--color-accent); }
+.legendBooked    { background: var(--color-error); }
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.5rem;
+}
+
+.slotPlaceholder {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-tertiary);
+  background: var(--color-surface-2);
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+/* ── Individual slot button ──────────────────────────────────────────────── */
+.slotBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.6rem 0.5rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.slotBtn:hover:not(:disabled):not(.slotSelected) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+  color: var(--color-accent-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.slotBtn:active:not(:disabled) { transform: translateY(0); }
+
+/* Selected */
+.slotSelected {
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 10px rgba(0, 168, 150, 0.35);
+}
+
+/* Booked */
+.slotBooked {
+  border-color: var(--color-error-light) !important;
+  background: var(--color-error-light) !important;
+  color: var(--color-error) !important;
+  cursor: not-allowed !important;
+  opacity: 0.75;
+}
+
+/* Past */
+.slotPast {
+  background: var(--color-surface-2) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-disabled) !important;
+  cursor: not-allowed !important;
+}
+
+.slotTime { font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+
+.slotTag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+/* ── Summary card ────────────────────────────────────────────────────────── */
+.summaryCard {
+  margin-top: 0.5rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--color-primary);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  animation: errIn 0.25s ease;
+}
+
+.summaryTitle {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 0.75rem;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1.25rem;
+}
+
+.summaryGrid dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.55;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.summaryGrid dd {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+/* ── Form actions ────────────────────────────────────────────────────────── */
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+}
+
+.resetBtn {
+  padding: 0.7rem 1.25rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.resetBtn:hover:not(:disabled) {
+  background: var(--color-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-secondary);
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  box-shadow: 0 2px 10px rgba(10,37,64,0.25);
+  min-width: 180px;
+  justify-content: center;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--color-accent);
+  box-shadow: 0 4px 16px rgba(0, 168, 150, 0.4);
+  transform: translateY(-1px);
+}
+
+.submitBtn:active:not(:disabled) { transform: translateY(0); }
+
+.submitBtn:disabled,
+.resetBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.submittingLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .slotGrid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+  .formActions { flex-direction: column-reverse; }
+  .resetBtn, .submitBtn { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,35 @@
+/* src/components/UI/ErrorMessage.module.css */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-error);
+}
+
+.icon { font-size: 2rem; }
+
+.message {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  max-width: 360px;
+}
+
+.retryBtn {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-error);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.retryBtn:hover {
+  background: var(--color-error);
+  color: #fff;
+}

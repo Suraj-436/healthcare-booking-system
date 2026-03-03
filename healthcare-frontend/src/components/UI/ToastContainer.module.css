@@ -1,0 +1,147 @@
+/* src/components/UI/ToastContainer.module.css */
+
+/* ── Stack container ─────────────────────────────────────────────────────── */
+.container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 380px;
+  max-width: calc(100vw - 2rem);
+  pointer-events: none; /* let clicks pass through container gaps */
+}
+
+/* ── Toast card ──────────────────────────────────────────────────────────── */
+.toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 0.9rem 0.9rem 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgba(10,37,64,0.14), 0 2px 8px rgba(10,37,64,0.08);
+  overflow: hidden;
+  pointer-events: all; /* re-enable on the card itself */
+  animation: toastEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes toastEnter {
+  from { opacity: 0; transform: translateX(110%) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0)   scale(1);    }
+}
+
+.toastExiting {
+  animation: toastExit 0.32s cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+@keyframes toastExit {
+  from { opacity: 1; transform: translateX(0)    scale(1);    max-height: 120px; margin-bottom: 0;  }
+  to   { opacity: 0; transform: translateX(110%) scale(0.95); max-height: 0;     margin-bottom: -0.6rem; }
+}
+
+/* ── Accent bar ──────────────────────────────────────────────────────────── */
+.accentBar {
+  width: 4px;
+  align-self: stretch;
+  flex-shrink: 0;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ── Icon ────────────────────────────────────────────────────────────────── */
+.iconWrap {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.05rem;
+}
+
+/* ── Message ─────────────────────────────────────────────────────────────── */
+.message {
+  flex: 1;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  padding-right: 0.25rem;
+  word-break: break-word;
+}
+
+/* ── Dismiss ─────────────────────────────────────────────────────────────── */
+.dismissBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-tertiary);
+  margin-right: 0.25rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.dismissBtn:hover {
+  background: var(--color-hover);
+  color: var(--color-text-primary);
+}
+
+/* ── Progress bar ────────────────────────────────────────────────────────── */
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  width: 100%;
+  transform-origin: left;
+  animation: progressShrink linear both;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+@keyframes progressShrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ── Variants ────────────────────────────────────────────────────────────── */
+
+/* success */
+.success .accentBar    { background: var(--color-success); }
+.success .iconWrap     { color: var(--color-success); }
+.success .progress     { background: var(--color-success); }
+
+/* error */
+.error .accentBar      { background: var(--color-error); }
+.error .iconWrap       { color: var(--color-error); }
+.error .progress       { background: var(--color-error); }
+
+/* warning */
+.warning .accentBar    { background: var(--color-warning); }
+.warning .iconWrap     { color: var(--color-warning); }
+.warning .progress     { background: var(--color-warning); }
+
+/* info */
+.info .accentBar       { background: var(--color-accent); }
+.info .iconWrap        { color: var(--color-accent); }
+.info .progress        { background: var(--color-accent); }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .container {
+    bottom: 1rem;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 0.75rem;
+  }
+}

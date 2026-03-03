@@ -1,0 +1,86 @@
+/* src/components/UI/Spinner.module.css */
+
+/* ── Inline wrapper ──────────────────────────────────────────────────────── */
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* SVG sizes */
+.sm  .svg { width: 18px;  height: 18px;  }
+.md  .svg { width: 32px;  height: 32px;  }
+.lg  .svg { width: 52px;  height: 52px;  }
+
+.svg { overflow: visible; }
+
+/* Background track ring */
+.track {
+  stroke: var(--color-border);
+}
+
+/* Animated arc */
+.arc {
+  stroke: var(--color-accent);
+  transform-origin: center;
+  animation: spinArc 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes spinArc {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Inline text label */
+.labelText {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Screen-reader only text */
+.srOnly {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Full-page overlay mode ──────────────────────────────────────────────── */
+.fullPage {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(240, 244, 248, 0.8);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fullPageInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fullPageLabel {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.01em;
+}
